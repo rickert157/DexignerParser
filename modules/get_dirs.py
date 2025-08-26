@@ -1,31 +1,9 @@
-from bs4 import BeautifulSoup
-
 from SinCity.colors import RED, RESET, GREEN
-from SinCity.Agent.header import header
 
 from modules.config import file_dirs, file_sub
-from modules.miniTools import initParser
+from modules.miniTools import initParser, parserDirs, helper
 
-import requests, os, csv, sys
-
-def helper():
-    text = (
-            f'{RED}Передай параметром режим{RESET}\n'
-            f'--categories  Сбор основных категорий\n'
-            f'--subcat      Сбор подкатегорий'
-            )
-    return text
-
-def parserDirs(url:str):
-    head = header()
-
-    response = requests.get(url, headers=head)
-    status = response.status_code
-    if status == 200:
-        bs = BeautifulSoup(response.text, 'lxml')
-        return bs.body
-    if status != 200:
-        return f"Status code: {status}", False
+import os, csv, sys
 
 ############################################
 # первый этап парсинга - сбор категорий
